@@ -1,10 +1,12 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { HashTable } from "./HashTable";
 
 function Pokemon() {
 
   // Objetos de estado
   const [pokemonId, setPokemonId] = useState(0);
   const [pokedata, setPokedata] = useState({});
+  const [table, setTable] = useState(new HashTable(5));
 
   // Definiendo estilos para <img>
   const imgStyles = {
@@ -28,7 +30,9 @@ function Pokemon() {
     setPokemonId(pokemonId + 1);
     const data = await fetchPokemonData(pokemonId + 1);
     setPokedata(data);
+    table.insert(data.id, {name: data.name, abilities: data.abilities});
     console.log(data);
+    console.log(table.table);
   };
 
   // Función para reiniciar el pokemonId
@@ -49,7 +53,7 @@ function Pokemon() {
       console.error('Error fetching Pokemon data:', error);
     }
   };
-
+  
 
   return (
     <div className="mt-5">
